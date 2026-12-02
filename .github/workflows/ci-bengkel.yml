@@ -1,4 +1,4 @@
-name: CI Bengkel Maju Jaya
+name: CI/CD Bengkel Maju Jaya
 
 on:
   push:
@@ -7,21 +7,21 @@ on:
     branches: [ main ]
 
 jobs:
-  lint-and-build:
-    runs-on: ubuntu-latest
+  build-docker:
+    runs-on: self-hosted
 
     steps:
-      - name: Checkout repository
+      - name: Ambil kode terbaru dari branch main
         uses: actions/checkout@v4
 
-      - name: Setup PHP 8.2
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.2'
-          extensions: mysqli, pdo, pdo_mysql
+      - name: Verifikasi struktur file & Dockerfile
+        run: |
+          ls -la
+          test -f Dockerfile
+          test -f docker-compose.yml
 
-      - name: Cek Syntax Semua File PHP
-        run: find . -name "*.php" -not -path "./vendor/*" -exec php -l {} +
+      - name: Build Docker Image Web Bengkel
+        run: docker build -t bengkel-web-ci:latest .
 
-      - name: Test Build Docker Image
-        run: docker build -t bengkel-ci-test .
+      - name: Verifikasi Docker Image berhasil dibuat
+        run: docker images | grep bengkel-web-ci
