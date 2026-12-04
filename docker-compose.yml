@@ -4,19 +4,38 @@ services:
     container_name: bengkel_teman_web
     ports:
       - "8082:80"
+    environment:
+      - DB_HOST=bengkel_teman_db
+      - DB_USER=root
+      - DB_PASS=root
+      - DB_NAME=bengkel_db
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    networks:
+      - bengkel_net
 
   db:
     image: mysql:8.0
     container_name: bengkel_teman_db
+    ports:
+      - "3308:3306"
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: bengkel_db
-    ports:
-      - "3308:3306"
     volumes:
-      - db_teman_data:/var/lib/mysql
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - bengkel_net
 
 volumes:
-  db_teman_data:
+  db_data:
+
+networks:
+  bengkel_net:
+    driver: bridge
