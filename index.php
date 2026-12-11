@@ -198,7 +198,7 @@ if (isset($pdo) && $pdo instanceof PDO) {
     <div class="container nav-inner">
         <a href="#" class="brand">
             <span class="brand-badge">BMJ</span>
-            Bengkel Maju Jaya
+            Bengkel Maju Jayaa
         </a>
         <nav>
             <a href="#layanan">Layanan Servis</a>
